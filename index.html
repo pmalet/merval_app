@@ -1,176 +1,160 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="es">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2575.7">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
-  </style>
+<meta charset="UTF-8">
+<title>Merval Pro+</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://s3.tradingview.com/tv.js"></script>
 </head>
-<body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="es"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
-<p class="p1">&lt;title&gt;Merval Pro+&lt;/title&gt;</p>
-<p class="p1">&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
-<p class="p1">&lt;script src="https://s3.tradingview.com/tv.js"&gt;&lt;/script&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;body class="bg-black text-white font-sans"&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;!-- HEADER --&gt;</p>
-<p class="p1">&lt;div class="p-4 sticky top-0 bg-black border-b border-gray-800"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;h1 class="text-2xl font-bold"&gt;MERVAL PRO+ 🇦🇷&lt;/h1&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;p id="date" class="text-sm text-gray-400"&gt;&lt;/p&gt;</p>
-<p class="p1">&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;!-- DOLAR --&gt;</p>
-<p class="p1">&lt;div class="p-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;h2 class="text-lg mb-2"&gt;💵 Dólar&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="dolar" class="space-y-1 text-sm"&gt;&lt;/div&gt;</p>
-<p class="p1">&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;!-- TOP MOVERS --&gt;</p>
-<p class="p1">&lt;div class="p-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;h2 class="text-lg mb-2"&gt;🚀 Top Movers&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="gainers"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="losers" class="mt-2"&gt;&lt;/div&gt;</p>
-<p class="p1">&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;!-- CHART --&gt;</p>
-<p class="p1">&lt;div class="px-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="chart"&gt;&lt;/div&gt;</p>
-<p class="p1">&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;!-- WATCHLIST --&gt;</p>
-<p class="p1">&lt;div class="p-4 space-y-3" id="watchlist"&gt;&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;!-- MOMENTUM --&gt;</p>
-<p class="p1">&lt;div class="p-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;h2 class="text-lg mb-2"&gt;📊 Momentum Ranking&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="momentum"&gt;&lt;/div&gt;</p>
-<p class="p1">&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;script&gt;</p>
-<p class="p1">document.getElementById("date").innerText =</p>
-<p class="p1"><span class="Apple-converted-space">  </span>new Date().toLocaleDateString("es-AR");</p>
-<p class="p2"><br></p>
-<p class="p1">// Acciones ampliadas</p>
-<p class="p1">const stocks = [</p>
-<p class="p1"><span class="Apple-converted-space">  </span>{ name: "GGAL", symbol: "GGAL.BA", tv: "BCBA:GGAL" },</p>
-<p class="p1"><span class="Apple-converted-space">  </span>{ name: "YPF", symbol: "YPF.BA", tv: "BCBA:YPF" },</p>
-<p class="p1"><span class="Apple-converted-space">  </span>{ name: "PAMP", symbol: "PAMP.BA", tv: "BCBA:PAMP" },</p>
-<p class="p1"><span class="Apple-converted-space">  </span>{ name: "BMA", symbol: "BMA.BA", tv: "BCBA:BMA" },</p>
-<p class="p1"><span class="Apple-converted-space">  </span>{ name: "TXAR", symbol: "TXAR.BA", tv: "BCBA:TXAR" },</p>
-<p class="p1"><span class="Apple-converted-space">  </span>{ name: "COME", symbol: "COME.BA", tv: "BCBA:COME" },</p>
-<p class="p1"><span class="Apple-converted-space">  </span>{ name: "ALUA", symbol: "ALUA.BA", tv: "BCBA:ALUA" },</p>
-<p class="p1"><span class="Apple-converted-space">  </span>{ name: "TGSU2", symbol: "TGSU2.BA", tv: "BCBA:TGSU2" },</p>
-<p class="p1"><span class="Apple-converted-space">  </span>{ name: "BBAR", symbol: "BBAR.BA", tv: "BCBA:BBAR" }</p>
-<p class="p1">];</p>
-<p class="p2"><br></p>
-<p class="p1">// Fetch Yahoo</p>
-<p class="p1">async function fetchData(symbol) {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>const url = `https://query1.finance.yahoo.com/v7/finance/quote?symbols=${symbol}`;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>const res = await fetch(url);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>const data = await res.json();</p>
-<p class="p1"><span class="Apple-converted-space">  </span>return data.quoteResponse.result[0];</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">// Dólar (API pública)</p>
-<p class="p1">async function fetchDolar() {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>try {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const res = await fetch("https://api.bluelytics.com.ar/v2/latest");</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const data = await res.json();</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("dolar").innerHTML = `</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;Oficial: $${data.oficial.value_avg}&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;Blue: $${data.blue.value_avg}&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>`;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>} catch {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("dolar").innerHTML = "No disponible";</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">async function loadAll() {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>let results = [];</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>for (let s of stocks) {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const d = await fetchData(s.symbol);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>if (!d) continue;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>results.push({</p>
-<p class="p1"><span class="Apple-converted-space">      </span>name: s.name,</p>
-<p class="p1"><span class="Apple-converted-space">      </span>price: d.regularMarketPrice,</p>
-<p class="p1"><span class="Apple-converted-space">      </span>change: d.regularMarketChangePercent,</p>
-<p class="p1"><span class="Apple-converted-space">      </span>volume: d.regularMarketVolume,</p>
-<p class="p1"><span class="Apple-converted-space">      </span>tv: s.tv</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>render(results);</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">function render(data) {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>const sorted = [...data].sort((a,b)=&gt;b.change-a.change);</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>// Top movers</p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("gainers").innerHTML =</p>
-<p class="p1"><span class="Apple-converted-space">    </span>sorted.slice(0,3).map(s=&gt;`&lt;div class="text-green-400"&gt;${s.name} +${s.change.toFixed(2)}%&lt;/div&gt;`).join("");</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("losers").innerHTML =</p>
-<p class="p1"><span class="Apple-converted-space">    </span>sorted.slice(-3).reverse().map(s=&gt;`&lt;div class="text-red-400"&gt;${s.name} ${s.change.toFixed(2)}%&lt;/div&gt;`).join("");</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>// Watchlist</p>
-<p class="p1"><span class="Apple-converted-space">  </span>const watch = document.getElementById("watchlist");</p>
-<p class="p1"><span class="Apple-converted-space">  </span>watch.innerHTML = "";</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>data.forEach(s=&gt;{</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const color = s.change &gt;= 0 ? "text-green-400" : "text-red-400";</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>const el = document.createElement("div");</p>
-<p class="p1"><span class="Apple-converted-space">    </span>el.className = "bg-gray-900 p-3 rounded-xl";</p>
-<p class="p1"><span class="Apple-converted-space">    </span>el.onclick = ()=&gt;loadChart(s.tv);</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>el.innerHTML = `</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex justify-between"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="font-bold"&gt;${s.name}&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="${color}"&gt;${s.change.toFixed(2)}%&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="text-sm text-gray-400"&gt;$${s.price}&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>`;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>watch.appendChild(el);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>// Momentum (simple: % cambio)</p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("momentum").innerHTML =</p>
-<p class="p1"><span class="Apple-converted-space">    </span>sorted.map((s,i)=&gt;`&lt;div&gt;${i+1}. ${s.name} (${s.change.toFixed(2)}%)&lt;/div&gt;`).join("");</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">// Chart</p>
-<p class="p1">function loadChart(symbol) {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("chart").innerHTML = "";</p>
-<p class="p1"><span class="Apple-converted-space">  </span>new TradingView.widget({</p>
-<p class="p1"><span class="Apple-converted-space">    </span>container_id: "chart",</p>
-<p class="p1"><span class="Apple-converted-space">    </span>symbol: symbol,</p>
-<p class="p1"><span class="Apple-converted-space">    </span>width: "100%",</p>
-<p class="p1"><span class="Apple-converted-space">    </span>height: 320,</p>
-<p class="p1"><span class="Apple-converted-space">    </span>theme: "dark"</p>
-<p class="p1"><span class="Apple-converted-space">  </span>});</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">// Init</p>
-<p class="p1">loadChart("BCBA:GGAL");</p>
-<p class="p1">loadAll();</p>
-<p class="p1">fetchDolar();</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;/script&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
+
+<body class="bg-black text-white font-sans">
+
+<!-- HEADER -->
+<div class="p-4 sticky top-0 bg-black border-b border-gray-800">
+  <h1 class="text-2xl font-bold">MERVAL PRO+ 🇦🇷</h1>
+  <p id="date" class="text-sm text-gray-400"></p>
+</div>
+
+<!-- DOLAR -->
+<div class="p-4">
+  <h2 class="text-lg mb-2">💵 Dólar</h2>
+  <div id="dolar" class="space-y-1 text-sm"></div>
+</div>
+
+<!-- TOP MOVERS -->
+<div class="p-4">
+  <h2 class="text-lg mb-2">🚀 Top Movers</h2>
+  <div id="gainers"></div>
+  <div id="losers" class="mt-2"></div>
+</div>
+
+<!-- CHART -->
+<div class="px-4">
+  <div id="chart"></div>
+</div>
+
+<!-- WATCHLIST -->
+<div class="p-4 space-y-3" id="watchlist"></div>
+
+<!-- MOMENTUM -->
+<div class="p-4">
+  <h2 class="text-lg mb-2">📊 Momentum Ranking</h2>
+  <div id="momentum"></div>
+</div>
+
+<script>
+document.getElementById("date").innerText =
+  new Date().toLocaleDateString("es-AR");
+
+// Acciones ampliadas
+const stocks = [
+  { name: "GGAL", symbol: "GGAL.BA", tv: "BCBA:GGAL" },
+  { name: "YPF", symbol: "YPF.BA", tv: "BCBA:YPF" },
+  { name: "PAMP", symbol: "PAMP.BA", tv: "BCBA:PAMP" },
+  { name: "BMA", symbol: "BMA.BA", tv: "BCBA:BMA" },
+  { name: "TXAR", symbol: "TXAR.BA", tv: "BCBA:TXAR" },
+  { name: "COME", symbol: "COME.BA", tv: "BCBA:COME" },
+  { name: "ALUA", symbol: "ALUA.BA", tv: "BCBA:ALUA" },
+  { name: "TGSU2", symbol: "TGSU2.BA", tv: "BCBA:TGSU2" },
+  { name: "BBAR", symbol: "BBAR.BA", tv: "BCBA:BBAR" }
+];
+
+// Fetch Yahoo
+async function fetchData(symbol) {
+  const url = `https://query1.finance.yahoo.com/v7/finance/quote?symbols=${symbol}`;
+  const res = await fetch(url);
+  const data = await res.json();
+  return data.quoteResponse.result[0];
+}
+
+// Dólar (API pública)
+async function fetchDolar() {
+  try {
+    const res = await fetch("https://api.bluelytics.com.ar/v2/latest");
+    const data = await res.json();
+
+    document.getElementById("dolar").innerHTML = `
+      <div>Oficial: $${data.oficial.value_avg}</div>
+      <div>Blue: $${data.blue.value_avg}</div>
+    `;
+  } catch {
+    document.getElementById("dolar").innerHTML = "No disponible";
+  }
+}
+
+async function loadAll() {
+  let results = [];
+
+  for (let s of stocks) {
+    const d = await fetchData(s.symbol);
+    if (!d) continue;
+
+    results.push({
+      name: s.name,
+      price: d.regularMarketPrice,
+      change: d.regularMarketChangePercent,
+      volume: d.regularMarketVolume,
+      tv: s.tv
+    });
+  }
+
+  render(results);
+}
+
+function render(data) {
+  const sorted = [...data].sort((a,b)=>b.change-a.change);
+
+  // Top movers
+  document.getElementById("gainers").innerHTML =
+    sorted.slice(0,3).map(s=>`<div class="text-green-400">${s.name} +${s.change.toFixed(2)}%</div>`).join("");
+
+  document.getElementById("losers").innerHTML =
+    sorted.slice(-3).reverse().map(s=>`<div class="text-red-400">${s.name} ${s.change.toFixed(2)}%</div>`).join("");
+
+  // Watchlist
+  const watch = document.getElementById("watchlist");
+  watch.innerHTML = "";
+
+  data.forEach(s=>{
+    const color = s.change >= 0 ? "text-green-400" : "text-red-400";
+
+    const el = document.createElement("div");
+    el.className = "bg-gray-900 p-3 rounded-xl";
+    el.onclick = ()=>loadChart(s.tv);
+
+    el.innerHTML = `
+      <div class="flex justify-between">
+        <span class="font-bold">${s.name}</span>
+        <span class="${color}">${s.change.toFixed(2)}%</span>
+      </div>
+      <div class="text-sm text-gray-400">$${s.price}</div>
+    `;
+    watch.appendChild(el);
+  });
+
+  // Momentum (simple: % cambio)
+  document.getElementById("momentum").innerHTML =
+    sorted.map((s,i)=>`<div>${i+1}. ${s.name} (${s.change.toFixed(2)}%)</div>`).join("");
+}
+
+// Chart
+function loadChart(symbol) {
+  document.getElementById("chart").innerHTML = "";
+  new TradingView.widget({
+    container_id: "chart",
+    symbol: symbol,
+    width: "100%",
+    height: 320,
+    theme: "dark"
+  });
+}
+
+// Init
+loadChart("BCBA:GGAL");
+loadAll();
+fetchDolar();
+
+</script>
+
 </body>
 </html>
